@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amir Muzakkir - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            padding: 30px 20px;
+            color: #1a1a1a;
+        }
+        
+        .resume {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            color: white;
+            padding: 32px 45px 28px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(40%, -40%);
+        }
+        
+        .name {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+        
+        .tagline {
+            font-size: 16px;
+            color: #e0e0e0;
+            margin-bottom: 18px;
+            font-weight: 300;
+            position: relative;
+        }
+        
+        .contact-bar {
+            display: flex;
+            gap: 25px;
+            font-size: 12px;
+            flex-wrap: wrap;
+            opacity: 0.95;
+            position: relative;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .content {
+            padding: 35px 45px;
+        }
+        
+        .section {
+            margin-bottom: 28px;
+        }
+        
+        .section-header {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #1a1a1a;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-icon {
+            width: 20px;
+            height: 20px;
+            background: #1a1a1a;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+        }
+        
+        .about {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #2a2a2a;
+            background: linear-gradient(to right, #f9f9f9, white);
+            padding: 15px 18px;
+            border-left: 4px solid #1a1a1a;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+        }
+        
+        .experience-card {
+            margin-bottom: 22px;
+            border-left: 3px solid #1a1a1a;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 0;
+            width: 11px;
+            height: 11px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px #1a1a1a;
+        }
+        
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+        }
+        
+        .exp-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        
+        .exp-date {
+            font-size: 10px;
+            color: white;
+            background: #1a1a1a;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        
+        .exp-company {
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 10px;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .company-icon {
+            width: 4px;
+            height: 4px;
+            background: #555;
+            border-radius: 50%;
+        }
+        
+        .exp-points {
+            font-size: 11px;
+            line-height: 1.6;
+            color: #444;
+            padding-left: 18px;
+        }
+        
+        .exp-points li {
+            margin-bottom: 5px;
+            position: relative;
+        }
+        
+        .exp-points li::marker {
+            color: #1a1a1a;
+            font-weight: bold;
+        }
+        
+        .highlight {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .project-card {
+            background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+            padding: 14px 16px;
+            margin-bottom: 13px;
+            border-radius: 6px;
+            border-left: 3px solid #1a1a1a;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            transform: translateX(2px);
+        }
+        
+        .project-title {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .project-badge {
+            font-size: 8px;
+            background: #1a1a1a;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        
+        .project-tech {
+            font-size: 9px;
+            color: #666;
+            margin-bottom: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        .tech-tag {
+            background: #e8e8e8;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        
+        .project-desc {
+            font-size: 11px;
+            line-height: 1.6;
+            color: #444;
+        }
+        
+        .skills-container {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .skill-group {
+            background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+            padding: 13px 15px;
+            border-radius: 6px;
+            border: 1px solid #e8e8e8;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-group:hover {
+            border-color: #1a1a1a;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        
+        .skill-label {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .skill-icon {
+            width: 6px;
+            height: 6px;
+            background: #1a1a1a;
+            border-radius: 50%;
+        }
+        
+        .skill-items {
+            font-size: 11px;
+            color: #444;
+            line-height: 1.7;
+        }
+        
+        .education-card {
+            margin-bottom: 16px;
+            background: #f9f9f9;
+            padding: 12px 15px;
+            border-radius: 6px;
+            border-left: 3px solid #1a1a1a;
+        }
+        
+        .edu-degree {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .edu-school {
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 4px;
+        }
+        
+        .edu-details {
+            font-size: 10px;
+            color: #666;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .edu-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 14px 16px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .highlight-title {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .highlight-text {
+            font-size: 11px;
+            line-height: 1.6;
+            opacity: 0.95;
+            margin-bottom: 8px;
+        }
+        
+        .award-item {
+            font-size: 10px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .award-title {
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+        
+        .award-details {
+            opacity: 0.85;
+            line-height: 1.4;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .resume {
+                box-shadow: none;
+            }
+            .header {
+                background: #1a1a1a;
+            }
+            .project-card:hover, .skill-group:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <div class="header">
+            <div class="name">AMIR MUZAKKIR</div>
+            <div class="tagline">Full-Stack Developer • DevOps Engineer • Network Specialist</div>
+            <div class="contact-bar">
+                <div class="contact-item">📧 amirmuzakkir29@gmail.com</div>
+                <div class="contact-item">📱 +6011-5117 5049</div>
+                <div class="contact-item">📍 Kuala Terengganu, Terengganu</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <div class="about">
+                    Final-year Computer Science student specializing in Computer Networks with practical experience in web development and DevOps. Familiar with building web applications using modern frameworks, working with containerized environments, and managing network infrastructure. Currently developing high-availability container orchestration system for final year project. Part-time software developer contributing to enterprise billing solutions. Eager to learn and grow technical skills in a professional environment.
+                </div>
+            </div>
+            
+            <div class="grid">
+                <div class="left-column">
+                    <div class="section">
+                        <div class="section-header">
+                            <div class="section-icon">💼</div>
+                            Experience
+                        </div>
+                        
+                        <div class="experience-card">
+                            <div class="exp-header">
+                                <div class="exp-title">Software Developer (Freelance)</div>
+                                <div class="exp-date">2024 - Present</div>
+                            </div>
+                            <div class="exp-company"><span class="company-icon"></span>JomSoft Sdn. Bhd.</div>
+                            <ul class="exp-points">
+                                <li>Develop backend for <span class="highlight">JomBill2</span> billing platform using <span class="highlight">LoopBack 4</span> and <span class="highlight">MongoDB</span> with multi-tenant architecture</li>
+                                <li>Build PDF generation feature with custom template system using <span class="highlight">pdfmake</span> library</li>
+                                <li>Create <span class="highlight">Angular 17</span> dashboard with forms and data synchronization</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="experience-card">
+                            <div class="exp-header">
+                                <div class="exp-title">IT Support (Internship)</div>
+                                <div class="exp-date">2023</div>
+                            </div>
+                            <div class="exp-company"><span class="company-icon"></span>Bahagian Pembangunan Teknologi Maklumat, Wisma Darul Iman</div>
+                            <ul class="exp-points">
+                                <li>Build web-based network monitoring dashboard using <span class="highlight">Python Flask</span> for tracking network bandwidth and server resources</li>
+                                <li>Configure <span class="highlight">managed switches</span> (HP/Cisco/Allied Telesis) through CLI and GUI</li>
+                                <li>Assist in reducing connectivity incidents through routine network diagnostics</li>
+                                <li>Support troubleshooting of network connectivity issues across departments</li>
+                                <li>Help document network topology and infrastructure configurations</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <div class="section-header">
+                            <div class="section-icon">🚀</div>
+                            Featured Projects
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-title">
+                                High Availability Container Orchestration System
+                                <span class="project-badge">FYP</span>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">Docker Swarm</span>
+                                <span class="tech-tag">MongoDB Replication</span>
+                                <span class="tech-tag">Nginx</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Bash</span>
+                            </div>
+                            <div class="project-desc">
+                                Design and implement 5-node Docker Swarm cluster with automated failover. Configure MongoDB replica sets for data redundancy and Nginx reverse proxy. Develop monitoring scripts for node failure detection and service migration.
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-title">
+                                ORD Sentiment Analysis Platform
+                                <span class="project-badge">Academic</span>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">Docker Swarm</span>
+                            </div>
+                            <div class="project-desc">
+                                Build full-stack web application with sentiment analysis using MERN stack. Deploy containerized application using Docker Swarm for scalability.
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-title">
+                                Personal Homelab Infrastructure
+                                <span class="project-badge">Self-Hosted</span>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">Proxmox</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">Jenkins</span>
+                                <span class="tech-tag">pfSense</span>
+                                <span class="tech-tag">Linux</span>
+                            </div>
+                            <div class="project-desc">
+                                Set up self-hosted infrastructure on Proxmox hypervisor running services including Jenkins CI/CD, Git server, and monitoring tools. Configure pfSense firewall with VLANs for network segmentation and OpenVPN. Configure opensource enterprise level solution such as ISC DHCP server, Bind9 and Nginx.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="right-column">
+                    <div class="section">
+                        <div class="section-header">
+                            <div class="section-icon">⚡</div>
+                            Technical Skills
+                        </div>
+                        <div class="skills-container">
+                            <div class="skill-group">
+                                <div class="skill-label"><span class="skill-icon"></span>Backend & APIs</div>
+                                <div class="skill-items">Node.js, LoopBack 4, Express, RESTful Design, MongoDB, MySQL</div>
+                            </div>
+                            
+                            <div class="skill-group">
+                                <div class="skill-label"><span class="skill-icon"></span>Frontend</div>
+                                <div class="skill-items">Angular 17, React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Bootstrap</div>
+                            </div>
+                            
+                            <div class="skill-group">
+                                <div class="skill-label"><span class="skill-icon"></span>DevOps</div>
+                                <div class="skill-items">Docker, Docker Swarm, Jenkins, CI/CD, Nginx, Git, Proxmox</div>
+                            </div>
+                            
+                            <div class="skill-group">
+                                <div class="skill-label"><span class="skill-icon"></span>Systems & Networking</div>
+                                <div class="skill-items">Linux (Debian, Ubuntu, Manjaro), pfSense, VLANs, Managed Switches, Network Troubleshooting, Bash</div>
+                            </div>
+                            
+                            <div class="skill-group">
+                                <div class="skill-label"><span class="skill-icon"></span>Programming</div>
+                                <div class="skill-items">Python, C/C++, Java, PHP, SQL, TypeScript, Bash</div>
+                            </div>
+                            
+                            <div class="skill-group">
+                                <div class="skill-label"><span class="skill-icon"></span>Tools</div>
+                                <div class="skill-items">VS Code, Postman, MongoDB Compass, Wireshark, Git</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <div class="section-header">
+                            <div class="section-icon">🎓</div>
+                            Education
+                        </div>
+                        
+                        <div class="education-card">
+                            <div class="edu-degree">Bachelor of Computer Science (Hons.)</div>
+                            <div class="edu-school">Computer Networks • Universiti Teknologi MARA (UiTM)</div>
+                            <div class="edu-details">
+                                <div class="edu-detail-item">🏆 CGPA: 3.74/4.00</div>
+                                <div class="edu-detail-item">📅 Expected 2026</div>
+                            </div>
+                        </div>
+                        
+                        <div class="education-card">
+                            <div class="edu-degree">Diploma in Computer Science</div>
+                            <div class="edu-school">Universiti Teknologi MARA (UiTM)</div>
+                            <div class="edu-details">
+                                <div class="edu-detail-item">🏆 CGPA: 3.86/4.00</div>
+                                <div class="edu-detail-item">📅 2021-2023</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <div class="highlight-box">
+                            <div class="highlight-title">Why Me?</div>
+                            <div class="highlight-text">
+                                I don't just write code—I build solutions. From servers to microservices, from network configuration to API endpoints. Driven by curiosity and eager to learn. I believe the best way to understand technology is through hands-on experience and continuous improvement.
+                            </div>
+                            <div class="award-item">
+                                <div class="award-title">🏆 Anugerah Naib Canselor</div>
+                                <div class="award-details">Universiti Teknologi MARA (UiTM) - Awarded for academic excellence during Diploma studies</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
